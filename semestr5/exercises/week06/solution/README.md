@@ -8,13 +8,13 @@
 cd semestr5/exercises/week06/solution
 dotnet restore Week06.Solutions.slnx
 dotnet build Week06.Solutions.slnx
-dotnet tool install --global dotnet-ef --version 10.0.15
+dotnet tool install --global dotnet-ef --version 10.0.10
 dotnet ef migrations add InitialRelations --project Week06.Api --startup-project Week06.Api
 $env:ASPNETCORE_ENVIRONMENT = "Development"
 dotnet run --project Week06.Api --urls http://localhost:5106
 ```
 
-Jeżeli dotnet-ef jest już zainstalowany w zgodnej wersji, pomiń instalację. Migrację wygeneruj tylko raz. Aplikacja w Development stosuje MigrateAsync i dodaje dane demonstracyjne. Nie używa EnsureCreated. Poza Development migracje wykonaj osobno. 
+Wersje pakietów EF Core pochodzą z głównego Directory.Packages.props (obecnie 10.0.10). Jeżeli dotnet-ef jest już zainstalowany w zgodnej wersji 10.0.x, pomiń instalację. Migrację wygeneruj tylko raz. Aplikacja w Development stosuje MigrateAsync i dodaje dane demonstracyjne. Nie używa EnsureCreated. Poza Development migracje wykonaj osobno. 
 
 | Zadanie | Punkty | Realizacja |
 |---|---:|---|
